@@ -1,0 +1,200 @@
+/* ========================= */
+/* 🌌 GLOBAL / STARFIELD */
+/* ========================= */
+
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: #140d2a;
+  font-family: 'Press Start 2P', cursive;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated pixel stars */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#ff7f50 1px, transparent 1px),
+    radial-gradient(#00ffff 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.3;
+  animation: moveStars 60s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-200px, -200px); }
+}
+
+/* ========================= */
+/* 🎮 CONTAINER */
+/* ========================= */
+
+.board-container {
+  text-align: center;
+  width: 650px;
+}
+
+/* ========================= */
+/* 📟 HUD */
+/* ========================= */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 30px;
+  color: #ff8c66;
+}
+
+/* ========================= */
+/* 🧱 3D TITLE */
+/* ========================= */
+
+.title {
+  font-size: 3rem;
+  color: #6fa8ff;
+  margin-bottom: 50px;
+  text-shadow:
+    3px 3px 0 #4d79ff,
+    6px 6px 0 #2b4fff,
+    9px 9px 0 #1a2a8f;
+}
+
+/* ========================= */
+/* 🎯 BOARD */
+/* ========================= */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  gap: 20px;
+  justify-content: center;
+}
+
+/* ========================= */
+/* 🧊 SQUARES */
+/* ========================= */
+
+button {
+  width: 120px;
+  height: 120px;
+  font-size: 2.5rem;
+  background-color: #1c1238;
+  border: 4px solid #6fa8ff;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #6fa8ff;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* X and O colors */
+
+.x {
+  color: #00ffff;
+}
+
+.o {
+  color: #ff7f50;
+}
+
+/* ========================= */
+/* 🏆 WINNER FLASH */
+/* ========================= */
+
+.winner-text {
+  margin-top: 40px;
+  font-size: 1rem;
+  color: #ffcc00;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* ========================= */
+/* 🎮 PRESS START SCREEN */
+/* ========================= */
+
+.start-screen {
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+.press-start {
+  margin-top: 40px;
+  font-size: 1rem;
+  color: #ffcc00;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reset-btn {
+  margin-top: 40px;
+  width: 100px;
+  height: 80px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  background: linear-gradient(145deg, #ff9a6a, #e6734a);
+  color: white;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 0 20px rgba(255, 127, 80, 0.6),
+    0 10px 0 #b95535,
+    0 15px 25px rgba(0, 0, 0, 0.6);
+  transition: all 0.15s ease;
+}
+
+/* Hover glow */
+.reset-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:
+    0 0 40px rgba(255, 127, 80, 0.9),
+    0 12px 0 #b95535,
+    0 18px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Pressed effect */
+.reset-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 0 15px rgba(255, 127, 80, 0.5),
+    0 5px 0 #b95535,
+    0 8px 15px rgba(0, 0, 0, 0.6);
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 20px rgba(255,127,80,0.6); }
+  50% { box-shadow: 0 0 50px rgba(255,127,80,1); }
+  100% { box-shadow: 0 0 20px rgba(255,127,80,0.6); }
+}
+
+.reset-btn {
+  animation: pulse 2s infinite;
+}
